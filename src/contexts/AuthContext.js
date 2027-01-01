@@ -86,15 +86,20 @@ export const AuthProvider = ({ children }) => {
 
     initializeAuth();
 
-    // Listen for auth changes (sign in, sign out)
+    // Listen for auth changes (sign in, sign out).
+    // This callback runs while Supabase holds its auth lock, so it must not await
+    // other Supabase calls: doing so deadlocks and the profile never loads.
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      (event, session) => {
         if (!mounted) return;
 
         // Optimize by only fetching profile on sign-in, not on every token refresh
         if (event === 'SIGNED_IN' && session?.user) {
           setUser(session.user);
-          await fetchProfile(session.user.id);
+          // Defer until the lock is released
+          setTimeout(() => {
+            if (mounted) fetchProfile(session.user.id);
+          }, 0);
         } else if (event === 'SIGNED_OUT') {
           setUser(null);
           setProfile(null);
