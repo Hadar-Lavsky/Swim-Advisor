@@ -1,7 +1,9 @@
 import React from 'react';
 import { Mail, Shield, Lock, Eye, Users, FileText, AlertCircle } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const PrivacyPage = () => {
+  const { t, language } = useLanguage();
   const sections = [
     {
       icon: Shield,
@@ -67,13 +69,13 @@ const PrivacyPage = () => {
           </div>
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-penguin-dark mb-4">
-          Privacy Policy
+          {t('Privacy Policy')}
         </h1>
         <p className="text-lg text-gray-600">
-          Swim Advisor — Your Privacy Matters
+          {t('Swim Advisor — Your Privacy Matters')}
         </p>
         <p className="text-sm text-gray-500 mt-2">
-          Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          {t('Last updated:')}{' '}{new Date().toLocaleDateString(language === 'he' ? 'he-IL' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
         </p>
       </div>
 
@@ -90,14 +92,14 @@ const PrivacyPage = () => {
 
             {/* Title Below Icon */}
             <h2 className="text-xl sm:text-2xl font-bold text-penguin-dark mb-4 text-center">
-              {index + 1}. {section.title}
+              {index + 1}. {t(section.title)}
             </h2>
             
             {/* Content Flows Beneath */}
             <div className="space-y-4">
               {section.content && (
-                <p className="text-gray-700 leading-relaxed text-center sm:text-left">
-                  {section.content}
+                <p className="text-gray-700 leading-relaxed text-center sm:text-start">
+                  {t(section.content)}
                 </p>
               )}
 
@@ -108,9 +110,9 @@ const PrivacyPage = () => {
                       <span className="text-swim-blue-600 mt-1 flex-shrink-0">•</span>
                       <span className="flex-1">
                         {item.subtitle && (
-                          <strong className="text-penguin-dark">{item.subtitle} </strong>
+                          <strong className="text-penguin-dark">{t(item.subtitle)} </strong>
                         )}
-                        {item.text}
+                        {t(item.text)}
                       </span>
                     </li>
                   ))}
@@ -118,9 +120,9 @@ const PrivacyPage = () => {
               )}
 
               {section.highlight && (
-                <div className="mt-4 p-4 bg-swim-blue-50 border-l-4 border-swim-blue-600 rounded">
+                <div className="mt-4 p-4 bg-swim-blue-50 border-s-4 border-swim-blue-600 rounded">
                   <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                    <strong className="text-penguin-dark">Important:</strong> {section.highlight}
+                    <strong className="text-penguin-dark">{t('Important:')}</strong> {t(section.highlight)}
                   </p>
                 </div>
               )}
@@ -137,25 +139,24 @@ const PrivacyPage = () => {
           </div>
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-          Contact Us
+          {t('Contact Us')}
         </h2>
         <p className="text-base sm:text-lg mb-6 opacity-90">
-          For questions about this privacy policy, contact us at:
+          {t('For questions about this privacy policy, contact us at:')}
         </p>
         <a 
           href="mailto:myswimadvisor@gmail.com"
-          className="inline-flex items-center space-x-2 bg-white text-swim-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 shadow-lg"
+          className="inline-flex items-center gap-2 bg-white text-swim-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 shadow-lg"
         >
           <Mail size={20} />
-          <span className="text-left">myswimadvisor@gmail.com</span>
+          <span className="text-start">myswimadvisor@gmail.com</span>
           </a>
       </div>
 
       {/* Additional Info */}
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
         <p className="text-sm text-gray-600 leading-relaxed">
-          By using Swim Advisor, you agree to this Privacy Policy. We may update this policy from time to time, 
-          and any changes will be posted on this page with an updated date.
+          {t('By using Swim Advisor, you agree to this Privacy Policy. We may update this policy from time to time, and any changes will be posted on this page with an updated date.')}
         </p>
       </div>
     </div>

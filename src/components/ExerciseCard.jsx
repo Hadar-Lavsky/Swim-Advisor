@@ -1,8 +1,10 @@
 import React from 'react';
 import { Waves, Lightbulb } from 'lucide-react';
 import TrainingBlock from './TrainingBlock';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ExerciseCard = ({ exercise }) => {
+  const { t } = useLanguage();
   return (
     <div className="rounded-2xl bg-white p-6 md:p-8 shadow-lg border border-sky-100 hover:shadow-xl transition-all duration-300">
       {/* Exercise Title */}
@@ -11,7 +13,7 @@ const ExerciseCard = ({ exercise }) => {
           <Waves className="w-6 h-6 text-white" />
         </div>
         <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-          {exercise.name}
+          {t(exercise.name)}
         </h2>
       </div>
 
@@ -20,13 +22,13 @@ const ExerciseCard = ({ exercise }) => {
         <div className="mb-6 p-5 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-2xl border border-amber-200">
           <div className="flex items-center gap-2 mb-3">
             <Lightbulb className="w-5 h-5 text-amber-600" />
-            <h3 className="text-lg font-semibold text-amber-900">Awareness Cues</h3>
+            <h3 className="text-lg font-semibold text-amber-900">{t('Awareness Cues')}</h3>
           </div>
           <ul className="space-y-2">
             {exercise.awareness.map((cue, index) => (
               <li key={index} className="flex items-start gap-2 text-gray-700">
                 <span className="text-amber-500 font-bold mt-0.5">•</span>
-                <span className="text-sm md:text-base">{cue}</span>
+                <span className="text-sm md:text-base">{t(cue)}</span>
               </li>
             ))}
           </ul>
@@ -37,7 +39,7 @@ const ExerciseCard = ({ exercise }) => {
       <div className="space-y-3">
         <h3 className="text-lg font-semibold text-gray-700 mb-3 flex items-center gap-2">
           <span className="w-1 h-5 bg-sky-500 rounded"></span>
-          Training Session
+          {t('Training Session')}
         </h3>
         {exercise.blocks.map((block, index) => (
           <TrainingBlock key={index} block={block} />

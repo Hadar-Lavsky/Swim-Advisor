@@ -1,6 +1,8 @@
 import React from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const FilterPanel = ({ filters, onFilterChange }) => {
+  const { t } = useLanguage();
   const filterOptions = {
     style: [
       { value: '', label: 'All Styles' },
@@ -33,7 +35,7 @@ const FilterPanel = ({ filters, onFilterChange }) => {
       {Object.entries(filterOptions).map(([filterType, options]) => (
         <div key={filterType}>
           <label className="block text-sm font-medium text-gray-700 mb-2 capitalize">
-            {filterType === 'technique' ? 'Technique Focus' : filterType}
+            {filterType === 'technique' ? t('Technique Focus') : t('Style')}
           </label>
           <select
             value={filters[filterType]}
@@ -42,7 +44,7 @@ const FilterPanel = ({ filters, onFilterChange }) => {
           >
             {options.map((option) => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {t(option.label)}
               </option>
             ))}
           </select>

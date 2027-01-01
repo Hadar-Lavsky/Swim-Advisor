@@ -17,9 +17,11 @@ import FAQ from './pages/FAQ';
 import ProfilePage from './pages/ProfilePage';
 import ExercisePage from './pages/ExercisePage';
 import { X } from 'lucide-react';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 
 // Inner component that has access to AuthContext
 function AppContent() {
+  const { t } = useLanguage();
   const { isNewUser, clearNewUserFlag, updateProfile } = useAuth();
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [showDecisionTree, setShowDecisionTree] = useState(false);
@@ -98,8 +100,8 @@ function AppContent() {
             {/* Close Button */}
             <button
               onClick={handleCloseDecisionTree}
-              className="sticky top-4 right-4 float-right p-2 bg-white hover:bg-gray-100 rounded-full shadow-lg transition-colors duration-200 z-10"
-              title="Close"
+              className="sticky top-4 end-4 float-end p-2 bg-white hover:bg-gray-100 rounded-full shadow-lg transition-colors duration-200 z-10"
+              title={t('Close')}
             >
               <X size={24} className="text-gray-600" />
             </button>
@@ -116,9 +118,11 @@ function AppContent() {
 function App() {
   return (
     <Router>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </LanguageProvider>
     </Router>
   );
 }

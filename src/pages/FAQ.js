@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Mail } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const AskPenguinPage = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('parents');
   const [openAccordion, setOpenAccordion] = useState(null);
 
@@ -77,7 +79,7 @@ const AskPenguinPage = () => {
           
         </div>
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-penguin-dark mb-4">
-          Ask the Penguin
+          {t('Ask the Penguin')}
         </h1>
         
       </div>
@@ -96,7 +98,7 @@ const AskPenguinPage = () => {
                 : 'bg-white text-gray-700 hover:bg-gray-100'
             }`}
           >
-            Parents
+            {t('Parents')}
           </button>
           <button
             onClick={() => {
@@ -109,7 +111,7 @@ const AskPenguinPage = () => {
                 : 'bg-white text-gray-700 hover:bg-gray-100'
             }`}
           >
-            Swimmers
+            {t('Swimmers')}
           </button>
           <button
             onClick={() => {
@@ -122,7 +124,7 @@ const AskPenguinPage = () => {
                 : 'bg-white text-gray-700 hover:bg-gray-100'
             }`}
           >
-            General
+            {t('General')}
           </button>
         </div>
       </div>
@@ -137,10 +139,10 @@ const AskPenguinPage = () => {
             >
               <button
                 onClick={() => toggleAccordion(index)}
-                className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors duration-200"
+                className="w-full px-6 py-4 flex items-center justify-between text-start hover:bg-gray-50 transition-colors duration-200"
               >
-                <span className="text-lg font-semibold text-penguin-dark pr-4">
-                  {qa.question}
+                <span className="text-lg font-semibold text-penguin-dark pe-4">
+                  {t(qa.question)}
                 </span>
                 {openAccordion === index ? (
                   <ChevronUp className="w-6 h-6 text-swim-blue-600 flex-shrink-0" />
@@ -156,7 +158,7 @@ const AskPenguinPage = () => {
               >
                 <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
                   <p className="text-gray-700 leading-relaxed">
-                    {qa.answer}
+                    {t(qa.answer)}
                   </p>
                 </div>
               </div>
@@ -169,17 +171,17 @@ const AskPenguinPage = () => {
       <div className="max-w-3xl mx-auto mb-12">
         <div className="bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 rounded-2xl p-8 text-center text-white shadow-xl">
           <h3 className="text-2xl font-bold mb-3">
-            Didn't find what you were looking for?
+            {t("Didn't find what you were looking for?")}
           </h3>
           <p className="text-lg mb-6 opacity-90">
-            Feel free to reach out to us directly
+            {t('Feel free to reach out to us directly')}
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center space-x-2 bg-white text-swim-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200"
+            className="inline-flex items-center gap-2 bg-white text-swim-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200"
           >
             <Mail size={20} />
-            <span>Contact Us</span>
+            <span>{t('Contact Us')}</span>
           </Link>
         </div>
       </div>

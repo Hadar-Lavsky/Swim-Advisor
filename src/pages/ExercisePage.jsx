@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Calendar, Timer, Lock } from 'lucide-react';
 import ExerciseCard from '../components/ExerciseCard';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ExercisePage = () => {
+  const { t } = useLanguage();
   const { user, profile, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
 
@@ -145,21 +147,21 @@ const ExercisePage = () => {
         {/* Header Section */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-3">
-            Your Training Program
+            {t('Your Training Program')}
           </h1>
           <p className="text-gray-600 text-lg mb-4">
-            {user ? 'Your personalized training session' : 'Preview of our training programs'}
+            {user ? t('Your personalized training session') : t('Preview of our training programs')}
           </p>
           
           {/* Program Info */}
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-600">
             <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
               <Calendar size={16} className="text-sky-600" />
-              <span>2 sessions per week</span>
+              <span>{t('2 sessions per week')}</span>
             </div>
             <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
               <Timer size={16} className="text-sky-600" />
-              <span>40 min each</span>
+              <span>{t('40 min each')}</span>
             </div>
           </div>
         </div>
@@ -170,7 +172,7 @@ const ExercisePage = () => {
         {/* Motivational Footer */}
         <div className="mt-8 text-center">
           <p className="text-gray-600 text-sm italic">
-            Remember: Progress comes from awareness, not perfection
+            {t('Remember: Progress comes from awareness, not perfection')}
           </p>
         </div>
       </div>
@@ -188,16 +190,16 @@ const ExercisePage = () => {
 
             {/* Title */}
             <h2 className="text-3xl font-bold text-center text-gray-800 mb-4">
-              Sign In Required
+              {t('Sign In Required')}
             </h2>
 
             {/* Description */}
             <div className="space-y-4 mb-8 text-center">
               <p className="text-lg text-gray-700">
-                To access your personalized training program, please sign in to your account.
+                {t('To access your personalized training program, please sign in to your account.')}
               </p>
               <p className="text-md text-gray-600">
-                Get exercises tailored to your swimming level and goals!
+                {t('Get exercises tailored to your swimming level and goals!')}
               </p>
             </div>
 
@@ -206,9 +208,9 @@ const ExercisePage = () => {
               {/* Sign In Button */}
               <button
                 onClick={signInWithGoogle}
-                className="w-full flex items-center justify-center space-x-2 px-6 py-4 bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 text-white rounded-xl font-semibold hover:from-swim-blue-700 hover:to-swim-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+                className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 text-white rounded-xl font-semibold hover:from-swim-blue-700 hover:to-swim-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
               >
-                <span>Sign In</span>
+                <span>{t('Sign In')}</span>
               </button>
 
               {/* Back to Home Button */}
@@ -216,12 +218,12 @@ const ExercisePage = () => {
                 onClick={() => navigate('/')}
                 className="w-full px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-all duration-200"
               >
-                Back to Home Page
+                {t('Back to Home Page')}
               </button>
 
               {/* Small Text */}
               <p className="text-xs text-center text-gray-500 mt-4 px-4">
-                Sign in with your Google account in seconds
+                {t('Sign in with your Google account in seconds')}
               </p>
             </div>
           </div>
