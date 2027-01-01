@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Youtube, Wrench, Video, Menu, X, User, LogOut, LogIn, Loader2, WavesLadder   } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import LanguageSwitcher from './LanguageSwitcher';
 import logo from '../logo.png';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Navbar = () => {
+  const { t } = useLanguage();
   const location = useLocation();
   const { user, profile, signOut, signInWithGoogle } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -51,48 +54,49 @@ const Navbar = () => {
           isScrolled ? 'py-2' : 'py-4'
         }`}>
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3">
-            <img src={logo} alt="Swim Advisor" className={`rounded-full transition-all duration-300 ${
+          <Link to="/" className="flex items-center gap-3">
+            <img src={logo} alt="Swim Advisor" className={`flex-shrink-0 rounded-full transition-all duration-300 ${
               isScrolled ? 'h-8 w-8' : 'h-12 w-12'
             }`} />
             <div>
-              <h1 className={`font-bold text-penguin-dark transition-all duration-300 ${
-                isScrolled ? 'text-xl' : 'text-2xl'
+              <h1 className={`whitespace-nowrap font-bold text-penguin-dark transition-all duration-300 ${
+                isScrolled ? 'text-xl' : 'text-xl sm:text-2xl'
               }`}>
-                Swim Advisor
+                {t('Swim Advisor')}
               </h1>
             </div>
           </Link>
 
           {/* Navigation Links */}
-          <div className="hidden md:flex items-center space-x-4">
-            <div className="flex space-x-6">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-4">
+            <div className="flex xl:gap-6">
               {navItems.map(({ path, label, icon: Icon }) => (
                 <Link
                   key={path}
                   to={path}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
                     isActive(path)
                       ? 'bg-swim-blue-100 text-swim-blue-700 border-2 border-swim-blue-300'
                       : 'text-gray-700 hover:text-swim-blue-600 hover:bg-swim-blue-50'
                   }`}
                 >
                   <Icon size={20} />
-                  <span className="font-medium">{label}</span>
+                  <span className="font-medium">{t(label)}</span>
                 </Link>
               ))}
             </div>
 
-            {/* Auth Buttons */}
-            <div className="flex items-center space-x-3 border-l border-gray-300 pl-4">
+            {/* Language and Auth Buttons */}
+            <div className="flex items-center gap-0 xl:gap-3 border-s border-gray-300 ps-2 xl:ps-4">
+              <LanguageSwitcher />
               {user ? (
                 <>
                   <Link 
                     to="/profile" 
-                    className="flex items-center space-x-2 text-gray-700 px-3 py-2 rounded-lg hover:bg-swim-blue-50 hover:text-swim-blue-600 transition-colors duration-200"
+                    className="flex items-center gap-2 text-gray-700 px-3 py-2 rounded-lg hover:bg-swim-blue-50 hover:text-swim-blue-600 transition-colors duration-200"
                   >
                     <User size={18} />
-                    <span className="text-sm font-medium">{profile?.name || 'User'}</span>
+                    <span className="text-sm font-medium max-w-[6rem] xl:max-w-[10rem] truncate">{profile?.name || t('User')}</span>
                   </Link>
                   <button
                     onClick={async () => {
@@ -101,32 +105,35 @@ const Navbar = () => {
                       setIsSigningOut(false);
                     }}
                     disabled={isSigningOut}
-                    className="flex items-center space-x-1 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSigningOut ? (
                       <Loader2 size={18} className="animate-spin" />
                     ) : (
                       <LogOut size={18} />
                     )}
-                    <span className="text-sm">Logout</span>
+                    <span className="text-sm">{t('Logout')}</span>
                   </button>
                 </>
               ) : (
                 <button
                   onClick={signInWithGoogle}
-                  className="flex items-center space-x-2 px-4 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
+                  className="flex items-center gap-2 px-4 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
                 >
                   <LogIn size={18} />
-                  <span className="font-medium">Login</span>
+                  <span className="font-medium">{t('Login')}</span>
                 </button>
               )}
             </div>
           </div>
 
           {/* Mobile menu button */}
-<div className="md:hidden">
+<div className="lg:hidden flex items-center gap-2">
+  <LanguageSwitcher />
   <button 
     onClick={toggleMobileMenu}
+    aria-label={t('Menu')}
+    aria-expanded={isMobileMenuOpen}
     className="text-gray-700 hover:text-swim-blue-600 transition-colors duration-200"
   >
     {isMobileMenuOpen ? (
@@ -140,21 +147,21 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden pb-4">
+          <div className="lg:hidden pb-4">
             <div className="flex flex-col space-y-2">
               {navItems.map(({ path, label, icon: Icon }) => (
                 <Link
                   key={path}
                   to={path}
                   onClick={handleLinkClick}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
                     isActive(path)
                       ? 'bg-swim-blue-100 text-swim-blue-700 border-2 border-swim-blue-300'
                       : 'text-gray-700 hover:text-swim-blue-600 hover:bg-swim-blue-50'
                   }`}
                 >
                   <Icon size={20} />
-                  <span className="font-medium">{label}</span>
+                  <span className="font-medium">{t(label)}</span>
                 </Link>
               ))}
 
@@ -165,10 +172,10 @@ const Navbar = () => {
                     <Link 
                       to="/profile" 
                       onClick={handleLinkClick}
-                      className="flex items-center space-x-2 px-3 py-2 text-gray-700 hover:bg-swim-blue-50 hover:text-swim-blue-600 rounded-lg transition"
+                      className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:bg-swim-blue-50 hover:text-swim-blue-600 rounded-lg transition"
                     >
                       <User size={20} />
-                      <span className="font-medium">{profile?.name || 'User'}</span>
+                      <span className="font-medium">{profile?.name || t('User')}</span>
                     </Link>
                     <button
                       onClick={async () => {
@@ -178,14 +185,14 @@ const Navbar = () => {
                         handleLinkClick();
                       }}
                       disabled={isSigningOut}
-                      className="flex items-center space-x-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition w-full disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition w-full disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSigningOut ? (
                         <Loader2 size={20} className="animate-spin" />
                       ) : (
                         <LogOut size={20} />
                       )}
-                      <span className="font-medium">Logout</span>
+                      <span className="font-medium">{t('Logout')}</span>
                     </button>
                   </>
                 ) : (
@@ -194,10 +201,10 @@ const Navbar = () => {
                       signInWithGoogle();
                       handleLinkClick();
                     }}
-                    className="flex items-center space-x-2 px-3 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
+                    className="flex items-center gap-2 px-3 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
                   >
                     <LogIn size={20} />
-                    <span className="font-medium">Login</span>
+                    <span className="font-medium">{t('Login')}</span>
                   </button>
                 )}
               </div>

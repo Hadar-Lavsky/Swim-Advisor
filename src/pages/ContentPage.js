@@ -3,8 +3,10 @@ import { Search, Filter, Clock,} from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import VideoCard from '../components/VideoCard';
 import FilterPanel from '../components/FilterPanel';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ContentPage = () => {
+  const { t } = useLanguage();
   const [videos, setVideos] = useState([]);
   const [filteredVideos, setFilteredVideos] = useState([]);
   const [filters, setFilters] = useState({
@@ -221,9 +223,9 @@ const ContentPage = () => {
   useEffect(() => {
     // Apply filters and search
     let filtered = videos.filter(video => {
-      const matchesSearch = video.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           video.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           video.channel.toLowerCase().includes(searchTerm.toLowerCase());
+      // Match both the English source and the displayed translation
+      const matchesSearch = [video.title, t(video.title), video.description, t(video.description), video.channel]
+        .some(text => text.toLowerCase().includes(searchTerm.toLowerCase()));
       
       const matchesStyle = !filters.style || video.style === filters.style;
       const matchesTechnique = !filters.technique || video.technique === filters.technique;
@@ -232,7 +234,7 @@ const ContentPage = () => {
     });
 
     setFilteredVideos(filtered);
-  }, [videos, filters, searchTerm]);
+  }, [videos, filters, searchTerm, t]);
 
   const handleFilterChange = (newFilters) => {
     setFilters(newFilters);
@@ -253,10 +255,10 @@ const ContentPage = () => {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-penguin-dark mb-4">
-          Swimming Video Library
+          {t('Swimming Video Library')}
         </h1>
         <p className="text-xl text-gray-600">
-          Discover curated YouTube videos to improve your swimming technique
+          {t('Discover curated YouTube videos to improve your swimming technique')}
         </p>
       </div>
 
@@ -265,27 +267,27 @@ const ContentPage = () => {
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Search Input */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+            <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search videos, channels, or techniques..."
+              placeholder={t('Search videos, channels, or techniques...')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-swim-blue-500 focus:border-transparent"
+              className="w-full ps-10 pe-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-swim-blue-500 focus:border-transparent"
             />
           </div>
 
           {/* Filter Toggle */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-colors duration-200 ${
+            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors duration-200 ${
               showFilters 
                 ? 'bg-swim-blue-600 text-white' 
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
             <Filter size={20} />
-            <span>Filters</span>
+            <span>{t('Filters')}</span>
             {activeFilterCount > 0 && (
               <span className="bg-penguin-orange text-white rounded-full px-2 py-1 text-xs font-bold">
                 {activeFilterCount}
@@ -299,7 +301,7 @@ const ContentPage = () => {
               onClick={clearFilters}
               className="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors duration-200"
             >
-              Clear All
+              {t('Clear All')}
             </button>
           )}
         </div>
@@ -315,12 +317,12 @@ const ContentPage = () => {
       {/* Results Header */}
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-semibold text-penguin-dark">
-          {filteredVideos.length} Video{filteredVideos.length !== 1 ? 's' : ''} Found
+          {filteredVideos.length === 1 ? t('1 Video Found') : t('{count} Videos Found', { count: filteredVideos.length })}
         </h2>
-        <div className="flex items-center space-x-4 text-sm text-gray-600">
-          <div className="flex items-center space-x-1">
+        <div className="flex items-center gap-4 text-sm text-gray-600">
+          <div className="flex items-center gap-1">
             <Clock size={16} />
-            <span>Sort by duration</span>
+            <span>{t('Sort by duration')}</span>
           </div>
         </div>
       </div>
@@ -344,10 +346,10 @@ const ContentPage = () => {
             <Search size={48} className="mx-auto" />
           </div>
           <h3 className="text-xl font-semibold text-gray-600 mb-2">
-            No videos found
+            {t('No videos found')}
           </h3>
           <p className="text-gray-500">
-            Try adjusting your search terms or filters
+            {t('Try adjusting your search terms or filters')}
           </p>
         </div>
       )}

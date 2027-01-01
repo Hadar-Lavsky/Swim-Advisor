@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ChevronLeft, RotateCcw, Waves, Target, Zap, Droplets } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const SwimDecisionTree = ({ onComplete }) => {
+  const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState('start');
   const [history, setHistory] = useState([]);
   const [fadeIn, setFadeIn] = useState(true);
@@ -195,10 +197,10 @@ const SwimDecisionTree = ({ onComplete }) => {
       {/* Header */}
       <div className="text-center mb-8 md:mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-swim-blue-700 mb-3">
-          Find Your Perfect Program
+          {t('Find Your Perfect Program')}
         </h2>
         <p className="text-gray-600 text-sm md:text-base">
-          Answer a few quick questions to get a personalized training recommendation
+          {t('Answer a few quick questions to get a personalized training recommendation')}
         </p>
       </div>
 
@@ -216,10 +218,10 @@ const SwimDecisionTree = ({ onComplete }) => {
             
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-                {program.title}
+                {t(program.title)}
               </h3>
               <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-                {program.description}
+                {t(program.description)}
               </p>
             </div>
 
@@ -230,19 +232,19 @@ const SwimDecisionTree = ({ onComplete }) => {
                     onClick={() => onComplete({  goal: program.goal })}
                     className="px-8 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-green-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                   >
-                    Save to Profile ✓
+                    {t('Save to Profile ✓')}
                   </button>
                 )}
                 <button
                   onClick={handleRestart}
                   className="px-8 py-3 bg-gradient-to-r from-swim-blue-500 to-swim-blue-600 text-white font-semibold rounded-xl hover:from-swim-blue-600 hover:to-swim-blue-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 >
-                  Start Over
+                  {t('Start Over')}
                 </button>
               </div>
               
               <p className="text-sm text-gray-500 italic text-center">
-                💡 Tip: {onComplete ? 'Save this to your profile or redo the questions' : 'Discuss this recommendation with your coach!'}
+                {t('💡 Tip:')}{' '}{onComplete ? t('Save this to your profile or redo the questions') : t('Discuss this recommendation with your coach!')}
               </p>
             </div>
           </div>
@@ -252,10 +254,10 @@ const SwimDecisionTree = ({ onComplete }) => {
             {/* Question */}
             <div className="text-center space-y-3">
               <h3 className="text-2xl md:text-3xl font-bold text-gray-800">
-                {steps[currentStep]?.question}
+                {t(steps[currentStep]?.question)}
               </h3>
               <p className="text-gray-500 text-sm md:text-base">
-                {steps[currentStep]?.subtitle}
+                {t(steps[currentStep]?.subtitle)}
               </p>
             </div>
 
@@ -265,9 +267,9 @@ const SwimDecisionTree = ({ onComplete }) => {
                 <button
                   key={index}
                   onClick={() => handleAnswer(option)}
-                  className="w-full px-6 py-4 md:py-5 bg-gradient-to-r from-swim-blue-50 to-blue-50 hover:from-swim-blue-100 hover:to-blue-100 text-gray-800 font-medium rounded-xl border-2 border-transparent hover:border-swim-blue-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-1 text-left md:text-center"
+                  className="w-full px-6 py-4 md:py-5 bg-gradient-to-r from-swim-blue-50 to-blue-50 hover:from-swim-blue-100 hover:to-blue-100 text-gray-800 font-medium rounded-xl border-2 border-transparent hover:border-swim-blue-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-1 text-start md:text-center"
                 >
-                  <span className="text-base md:text-lg">{option.label}</span>
+                  <span className="text-base md:text-lg">{t(option.label)}</span>
                 </button>
               ))}
             </div>
@@ -282,8 +284,8 @@ const SwimDecisionTree = ({ onComplete }) => {
             onClick={handleBack}
             className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-swim-blue-600 transition-colors duration-200"
           >
-            <ChevronLeft size={20} />
-            <span className="font-medium">Back</span>
+            <ChevronLeft size={20} className="rtl:rotate-180" />
+            <span className="font-medium">{t('Back')}</span>
           </button>
         )}
         
@@ -293,7 +295,7 @@ const SwimDecisionTree = ({ onComplete }) => {
             className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-swim-blue-600 transition-colors duration-200"
           >
             <RotateCcw size={20} />
-            <span className="font-medium">Restart</span>
+            <span className="font-medium">{t('Restart')}</span>
           </button>
         )}
       </div>

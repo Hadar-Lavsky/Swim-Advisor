@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const LearnPage = () => {
+  const { t } = useLanguage();
   const [problems, setProblems] = useState([]);
   const [filteredProblems, setFilteredProblems] = useState([]);
   const [filters, setFilters] = useState({
@@ -130,14 +132,15 @@ const LearnPage = () => {
   useEffect(() => {
     let filtered = problems.filter(problem => {
       const matchesStyle = !filters.style || problem.style === filters.style;
-      const matchesSearch = problem.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           problem.description.toLowerCase().includes(searchTerm.toLowerCase());
+      // Match both the English source and the displayed translation
+      const matchesSearch = [problem.title, t(problem.title), problem.description, t(problem.description)]
+        .some(text => text.toLowerCase().includes(searchTerm.toLowerCase()));
       
       return matchesStyle && matchesSearch;
     });
 
     setFilteredProblems(filtered);
-  }, [problems, filters, searchTerm]);
+  }, [problems, filters, searchTerm, t]);
 
   const handleFilterChange = (filterType, value) => {
     setFilters({
@@ -160,10 +163,10 @@ const LearnPage = () => {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-penguin-dark mb-4">
-          Common Swimming Problems
+          {t('Common Swimming Problems')}
         </h1>
         <p className="text-xl text-gray-600">
-          Learn simple solutions to improve your swimming technique
+          {t('Learn simple solutions to improve your swimming technique')}
         </p>
       </div>
 
@@ -172,27 +175,27 @@ const LearnPage = () => {
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Search Input */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+            <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search problems..."
+              placeholder={t('Search problems...')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-swim-blue-500 focus:border-transparent"
+              className="w-full ps-10 pe-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-swim-blue-500 focus:border-transparent"
             />
           </div>
 
           {/* Filter Toggle */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-colors duration-200 ${
+            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors duration-200 ${
               showFilters 
                 ? 'bg-swim-blue-600 text-white' 
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
             <Filter size={20} />
-            <span>Filters</span>
+            <span>{t('Filters')}</span>
             {activeFilterCount > 0 && (
               <span className="bg-penguin-orange text-white rounded-full px-2 py-1 text-xs font-bold">
                 {activeFilterCount}
@@ -206,7 +209,7 @@ const LearnPage = () => {
               onClick={clearFilters}
               className="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors duration-200"
             >
-              Clear All
+              {t('Clear All')}
             </button>
           )}
         </div>
@@ -216,7 +219,7 @@ const LearnPage = () => {
           <div className="mt-6 pt-6 border-t border-gray-200">
             <div className="max-w-md">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Swimming Style
+                {t('Swimming Style')}
               </label>
               <select
                 value={filters.style}
@@ -225,7 +228,7 @@ const LearnPage = () => {
               >
                 {styleOptions.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label}
+                    {t(option.label)}
                   </option>
                 ))}
               </select>
@@ -237,7 +240,7 @@ const LearnPage = () => {
       {/* Results Header */}
       <div className="mb-6">
         <h2 className="text-2xl font-semibold text-penguin-dark">
-          {filteredProblems.length} Problem{filteredProblems.length !== 1 ? 's' : ''} Found
+          {filteredProblems.length === 1 ? t('1 Problem Found') : t('{count} Problems Found', { count: filteredProblems.length })}
         </h2>
       </div>
 
@@ -248,21 +251,21 @@ const LearnPage = () => {
             <div key={problem.id} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-200">
               {/* Title */}
               <h3 className="text-xl font-semibold text-penguin-dark mb-3">
-                {problem.title}
+                {t(problem.title)}
               </h3>
 
               {/* Description */}
               <p className="text-gray-600 mb-4">
-                {problem.description}
+                {t(problem.description)}
               </p>
 
               {/* Solutions */}
               <div className="mb-4">
-                <h4 className="text-sm font-semibold text-gray-700 mb-2">Solutions:</h4>
+                <h4 className="text-sm font-semibold text-gray-700 mb-2">{t('Solutions:')}</h4>
                 <ul className="list-disc list-inside text-gray-700 text-sm space-y-2">
                 {problem.solutions.map((solution, index) => (
                 <li key={index} className="marker:text-swim-blue-500">
-                {solution}
+                {t(solution)}
                 </li>
                ))}
               </ul>
@@ -271,16 +274,16 @@ const LearnPage = () => {
 
               {/* Related Videos */}
               <div>
-                <h4 className="text-sm font-semibold text-gray-700 mb-2">Related Videos:</h4>
+                <h4 className="text-sm font-semibold text-gray-700 mb-2">{t('Related Videos:')}</h4>
                 <div className="flex flex-wrap gap-2">
                   {problem.relatedVideos.map((video, index) => (
                     <Link
                       key={index}
                       to={`/content?video=${video.youtubeId}`}
-                      className="inline-flex items-center space-x-1 px-3 py-2 bg-swim-blue-50 text-swim-blue-600 rounded-lg hover:bg-swim-blue-100 transition-colors duration-200 text-sm"
+                      className="inline-flex items-center gap-1 px-3 py-2 bg-swim-blue-50 text-swim-blue-600 rounded-lg hover:bg-swim-blue-100 transition-colors duration-200 text-sm"
                     >
                       <Play size={14} />
-                      <span>{video.title}</span>
+                      <span>{t(video.title)}</span>
                     </Link>
                   ))}
                 </div>
@@ -294,10 +297,10 @@ const LearnPage = () => {
             <Search size={48} className="mx-auto" />
           </div>
           <h3 className="text-xl font-semibold text-gray-600 mb-2">
-            No problems found
+            {t('No problems found')}
           </h3>
           <p className="text-gray-500">
-            Try adjusting your search terms or selecting a different style
+            {t('Try adjusting your search terms or selecting a different style')}
           </p>
         </div>
       )}

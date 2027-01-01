@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Search, BookOpen, Video, Waves, Droplet, Dumbbell, Clock, ArrowRight} from 'lucide-react';
 import logo from '../logo.png';
+import { useLanguage } from '../contexts/LanguageContext';
 
 
 const HomePage = () => {
+  const { t } = useLanguage();
   const features = [
     {
       icon: Search,
@@ -64,8 +66,8 @@ const HomePage = () => {
           <img src={logo} alt="Swim Advisor" className="h-21 w-21 rounded-full" />
         </div>
         <h1 className="text-5xl md:text-5xl font-bold text-penguin-dark mb-6">
-        Swim smarter with
-        <span className="block text-swim-blue-600">Swim Advisor</span>
+        {t('Swim smarter with')}
+        <span className="block text-swim-blue-600">{t('Swim Advisor')}</span>
         </h1>
        
         
@@ -74,10 +76,10 @@ const HomePage = () => {
       {/* Fundamentals Workflow Section */}
       <div className="mb-20">
         <h2 className="text-4xl font-bold text-center text-penguin-dark mb-4">
-          The Fundamentals
+          {t('The Fundamentals')}
         </h2>
         <p className="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
-          these 4 fundamentals are the streamline of swimming
+          {t('these 4 fundamentals are the streamline of swimming')}
         </p>
         
         {/* Desktop Workflow - Horizontal */}
@@ -96,16 +98,16 @@ const HomePage = () => {
                       {fundamental.number}
                     </div>
                     <h3 className="text-lg font-bold text-penguin-dark mb-2">
-                      {fundamental.title}
+                      {t(fundamental.title)}
                     </h3>
                     <p className="text-gray-600 text-sm">
-                      {fundamental.description}
+                      {t(fundamental.description)}
                     </p>
                   </div>
                 </div>
               </div>
               {index < fundamentals.length - 1 && (
-                <ArrowRight className="w-8 h-8 text-swim-blue-600 flex-shrink-0" />
+                <ArrowRight className="w-8 h-8 text-swim-blue-600 flex-shrink-0 rtl:rotate-180" />
               )}
             </React.Fragment>
           ))}
@@ -128,11 +130,11 @@ const HomePage = () => {
                         {fundamental.number}
                       </div>
                       <h3 className="text-lg font-bold text-penguin-dark">
-                        {fundamental.title}
+                        {t(fundamental.title)}
                       </h3>
                     </div>
                     <p className="text-gray-600 text-sm">
-                      {fundamental.description}
+                      {t(fundamental.description)}
                     </p>
                   </div>
                 </div>
@@ -151,25 +153,25 @@ const HomePage = () => {
       {/* CTA Section */}
       <div className="bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 rounded-2xl p-12 text-center text-white mb-12">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Ready to Transform Your Swimming?
+          {t('Ready to Transform Your Swimming?')}
         </h2>
         <p className="text-xl mb-8 opacity-90">
-          Join thousands of swimmers who have improved their technique with Swim Advisor
+          {t('Join thousands of swimmers who have improved their technique with Swim Advisor')}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link 
             to="/content"
-            className="bg-white text-swim-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center space-x-2"
+            className="bg-white text-swim-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center gap-2"
           >
             <Search size={24} />
-            <span>Browse Videos</span>
+            <span>{t('Browse Videos')}</span>
           </Link>
           <Link 
             to="/learn"
-            className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-swim-blue-600 transition-colors duration-200 flex items-center justify-center space-x-2"
+            className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-swim-blue-600 transition-colors duration-200 flex items-center justify-center gap-2"
           >
             <BookOpen size={24} />
-            <span>Start Learning</span>
+            <span>{t('Start Learning')}</span>
           </Link>
         </div>
       </div>

@@ -2,8 +2,10 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Home } from 'lucide-react';
 import comingSoonImage from '../pics/soon.png';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ComingSoonPage = () => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleReturnHome = () => {
@@ -18,7 +20,7 @@ const ComingSoonPage = () => {
         <div className="mb-8 flex justify-center mt-16 px-4">
           <img 
             src={comingSoonImage} 
-            alt="Coming Soon" 
+            alt={t('Coming Soon')} 
             className="max-w-full h-auto rounded-2xl shadow-2xl"
             style={{ maxHeight: '400px' }}
           />
@@ -29,16 +31,16 @@ const ComingSoonPage = () => {
          
           
           <p className="text-gray-500 mb-8">
-            This feature is currently under development. Stay tuned for something amazing!
+            {t('This feature is currently under development. Stay tuned for something amazing!')}
           </p>
 
           {/* Return Home Button */}
           <button
             onClick={handleReturnHome}
-            className="inline-flex items-center space-x-2 bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-swim-blue-700 hover:to-swim-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-swim-blue-600 to-swim-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-swim-blue-700 hover:to-swim-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
           >
             <Home size={24} />
-            <span>Return Home</span>
+            <span>{t('Return Home')}</span>
           </button>
         </div>
 

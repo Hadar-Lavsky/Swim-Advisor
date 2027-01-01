@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Edit2, Mail, IdCard,Award,X} from 'lucide-react';
 import SwimDecisionTree from './SwimDecisionTree';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function UserProfile() {
+  const { t } = useLanguage();
   const { user, profile, updateProfile, signOut } = useAuth();
   const [isEditingName, setIsEditingName] = useState(false);
   const [name, setName] = useState(profile?.name || '');
@@ -27,9 +29,9 @@ export default function UserProfile() {
     setIsUpdating(false);
     
     if (error) {
-      setMessage('Error updating name: ' + error.message);
+      setMessage(t('Error updating name: {error}', { error: error.message }));
     } else {
-      setMessage('Name updated successfully!');
+      setMessage(t('Name updated successfully!'));
       setIsEditingName(false);
       setTimeout(() => setMessage(''), 3000);
     }
@@ -46,9 +48,9 @@ export default function UserProfile() {
     setIsUpdating(false);
 
     if (error) {
-      setMessage('Error updating profile: ' + error.message);
+      setMessage(t('Error updating profile: {error}', { error: error.message }));
     } else {
-      setMessage('Profile updated with your new program! ');
+      setMessage(t('Profile updated with your new program!'));
       setShowDecisionTree(false);
       setTimeout(() => setMessage(''), 3000);
     }
@@ -65,9 +67,9 @@ export default function UserProfile() {
         <div className="flex justify-between items-start mb-8">
           <div>
             <h2 className="text-3xl font-bold text-swim-blue-700 mb-1">
-              Your Profile
+              {t('Your Profile')}
             </h2>
-            <p className="text-gray-500 text-sm">Manage your swimming journey</p>
+            <p className="text-gray-500 text-sm">{t('Manage your swimming journey')}</p>
           </div>
         
         </div>
@@ -87,13 +89,13 @@ export default function UserProfile() {
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-2">
                 <IdCard size={16} className="text-swim-blue-600" />
-                Name
+                {t('Name')}
               </label>
               {!isEditingName && (
                 <button
                   onClick={() => setIsEditingName(true)}
                   className="p-1.5 hover:bg-swim-blue-100 rounded-lg transition-colors duration-200"
-                  title="Edit name"
+                  title={t('Edit name')}
                 >
                   <Edit2 size={16} className="text-swim-blue-600" />
                 </button>
@@ -109,7 +111,7 @@ export default function UserProfile() {
                   required
                   disabled={isUpdating}
                   className="flex-1 px-4 py-2 border border-swim-blue-300 rounded-lg focus:ring-2 focus:ring-swim-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
-                  placeholder="Enter your name"
+                  placeholder={t('Enter your name')}
                   autoFocus
                 />
                 <button
@@ -120,10 +122,10 @@ export default function UserProfile() {
                   {isUpdating ? (
                     <>
                       <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
-                      Saving...
+                      {t('Saving...')}
                     </>
                   ) : (
-                    'Save'
+                    t('Save')
                   )}
                 </button>
                 <button
@@ -135,7 +137,7 @@ export default function UserProfile() {
                   disabled={isUpdating}
                   className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Cancel
+                  {t('Cancel')}
                 </button>
               </form>
             ) : (
@@ -147,7 +149,7 @@ export default function UserProfile() {
           <div className="bg-gradient-to-r from-gray-50 to-slate-50 rounded-xl p-5 border border-gray-200">
             <label className="text-sm font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-2 mb-2">
               <Mail size={16} className="text-gray-500" />
-              Email
+              {t('Email')}
             </label>
             <p className="text-lg font-medium text-gray-700">{user.email}</p>
           </div>
@@ -158,10 +160,10 @@ export default function UserProfile() {
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-5 border border-purple-200">
             <label className="text-sm font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-2 mb-2">
               <Award size={16} className="text-purple-600" />
-              your Goal 
+              {t('your Goal')} 
             </label>
             <p className="text-lg font-medium text-gray-800">
-              {profile.goal || 'No goal set yet'}
+              {t(profile.goal) || t('No goal set yet')}
             </p>
             
             {/* Redo Questions Button */}
@@ -169,7 +171,7 @@ export default function UserProfile() {
               onClick={() => setShowDecisionTree(true)}
               className="mt-3 text-sm font-medium text-purple-600 hover:text-purple-700 flex items-center gap-1 hover:gap-2 transition-all duration-200"
             >
-              <span>{profile.goal ? 'Edit goal' : 'Set your goal'} </span>
+              <span>{profile.goal ? t('Edit goal') : t('Set your goal')} </span>
             </button>
           </div>
         </div>
@@ -184,7 +186,7 @@ export default function UserProfile() {
               <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center rounded-2xl">
                 <div className="text-center">
                   <div className="animate-spin rounded-full h-12 w-12 border-4 border-swim-blue-600 border-t-transparent mx-auto"></div>
-                  <p className="mt-4 text-swim-blue-700 font-semibold">Saving your profile...</p>
+                  <p className="mt-4 text-swim-blue-700 font-semibold">{t('Saving your profile...')}</p>
                 </div>
               </div>
             )}
@@ -193,8 +195,8 @@ export default function UserProfile() {
             <button
               onClick={() => setShowDecisionTree(false)}
               disabled={isUpdating}
-              className="sticky top-4 right-4 float-right p-2 bg-white hover:bg-gray-100 rounded-full shadow-lg transition-colors duration-200 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
-              title="Close"
+              className="sticky top-4 end-4 float-end p-2 bg-white hover:bg-gray-100 rounded-full shadow-lg transition-colors duration-200 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+              title={t('Close')}
             >
               <X size={24} className="text-gray-600" />
             </button>

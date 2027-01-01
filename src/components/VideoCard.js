@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Clock, User, ExternalLink, Play } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const VideoCard = ({ video }) => {
+  const { t } = useLanguage();
   const getLevelColor = (level) => {
     switch (level) {
       case 'beginner': return 'bg-green-100 text-green-800';
@@ -39,7 +41,7 @@ const VideoCard = ({ video }) => {
         <div className="relative group cursor-pointer" onClick={handleVideoClick}>
           <img
             src={video.thumbnail}
-            alt={video.title}
+            alt={t(video.title)}
             className="w-full h-48 object-cover"
           />
           <div className="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -49,7 +51,7 @@ const VideoCard = ({ video }) => {
           </div>
           
           {/* Duration badge */}
-          <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm font-medium">
+          <div className="absolute bottom-2 end-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm font-medium">
             {video.duration}
           </div>
         </div>
@@ -59,27 +61,27 @@ const VideoCard = ({ video }) => {
           {/* Title */}
           <h3 className="font-semibold text-penguin-dark mb-2 line-clamp-2 cursor-pointer hover:text-swim-blue-600 transition-colors"
               onClick={handleVideoClick}>
-            {video.title}
+            {t(video.title)}
           </h3>
 
           {/* Channel */}
           <div className="flex items-center text-gray-600 mb-3">
-            <User size={14} className="mr-1" />
+            <User size={14} className="me-1" />
             <span className="text-sm">{video.channel}</span>
           </div>
 
           {/* Description */}
           <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-            {video.description}
+            {t(video.description)}
           </p>
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-4">
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStyleColor(video.style)}`}>
-              {video.style.charAt(0).toUpperCase() + video.style.slice(1)}
+              {t(video.style.charAt(0).toUpperCase() + video.style.slice(1))}
             </span>
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${getLevelColor(video.level)}`}>
-              {video.level.charAt(0).toUpperCase() + video.level.slice(1)}
+              {t(video.level.charAt(0).toUpperCase() + video.level.slice(1))}
             </span>
             {video.equipment !== 'none' && (
               <span className="px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
@@ -91,10 +93,10 @@ const VideoCard = ({ video }) => {
           {/* Action Button */}
           <button
             onClick={handleVideoClick}
-            className="w-full bg-swim-blue-600 text-white py-2 px-4 rounded-lg hover:bg-swim-blue-700 transition-colors duration-200 flex items-center justify-center space-x-2"
+            className="w-full bg-swim-blue-600 text-white py-2 px-4 rounded-lg hover:bg-swim-blue-700 transition-colors duration-200 flex items-center justify-center gap-2"
           >
             <ExternalLink size={16} />
-            <span>Watch Video</span>
+            <span>{t('Watch Video')}</span>
           </button>
         </div>
       </div>
@@ -104,7 +106,7 @@ const VideoCard = ({ video }) => {
         <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50" onClick={closeModal}>
           <div className="bg-white rounded-lg p-4 max-w-4xl w-full mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-semibold">{video.title}</h3>
+              <h3 className="text-xl font-semibold">{t(video.title)}</h3>
               <button onClick={closeModal} className="text-gray-500 hover:text-gray-700">
                 ✕
               </button>
@@ -113,7 +115,7 @@ const VideoCard = ({ video }) => {
               width="100%"
               height="400"
               src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1`}
-              title={video.title}
+              title={t(video.title)}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
