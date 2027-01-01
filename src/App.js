@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -22,7 +22,10 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 // Inner component that has access to AuthContext
 function AppContent() {
   const { t } = useLanguage();
-  const { isNewUser, clearNewUserFlag, updateProfile } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+  const { user, isNewUser, clearNewUserFlag, updateProfile } = useAuth();
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [showDecisionTree, setShowDecisionTree] = useState(false);
 
@@ -51,6 +54,8 @@ function AppContent() {
 
     if (error) {
       console.error('Error updating profile:', error);
+    } else if (isHome) {
+      navigate('/exercise');
     }
     
     setShowDecisionTree(false);
@@ -63,11 +68,13 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-swim-blue-50 to-swim-blue-100">
+    <div className={`min-h-screen ${isHome
+      ? 'bg-gradient-to-b from-navy-950 via-navy-800 to-navy-950'
+      : 'bg-gradient-to-br from-swim-blue-50 to-swim-blue-100'}`}>
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage onFindProgram={() => setShowDecisionTree(true)} />} />
           <Route path="/content" element={<ContentPage />} />
           <Route path="/learn" element={<LearnPage />} />
           <Route path="/exercise" element={<ExercisePage />} />
@@ -107,7 +114,7 @@ function AppContent() {
             </button>
 
             {/* Decision Tree Component */}
-            <SwimDecisionTree onComplete={handleDecisionTreeComplete} />
+            <SwimDecisionTree onComplete={user ? handleDecisionTreeComplete : undefined} />
           </div>
         </div>
       )}

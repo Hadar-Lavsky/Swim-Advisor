@@ -46,8 +46,8 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/30 backdrop-blur-md shadow-lg border-b border-gray-200' 
-        : 'bg-white shadow-lg border-b-4 border-swim-blue-500'
+        ? 'bg-navy-950/85 backdrop-blur-md shadow-lg border-b border-sky-300/20' 
+        : 'bg-navy-950 border-b border-sky-300/20'
     }`}>
       <div className="container mx-auto px-4">
         <div className={`flex justify-between items-center transition-all duration-300 ${
@@ -59,7 +59,7 @@ const Navbar = () => {
               isScrolled ? 'h-8 w-8' : 'h-12 w-12'
             }`} />
             <div>
-              <h1 className={`whitespace-nowrap font-bold text-penguin-dark transition-all duration-300 ${
+              <h1 className={`whitespace-nowrap font-bold text-white transition-all duration-300 ${
                 isScrolled ? 'text-xl' : 'text-xl sm:text-2xl'
               }`}>
                 {t('Swim Advisor')}
@@ -76,8 +76,8 @@ const Navbar = () => {
                   to={path}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
                     isActive(path)
-                      ? 'bg-swim-blue-100 text-swim-blue-700 border-2 border-swim-blue-300'
-                      : 'text-gray-700 hover:text-swim-blue-600 hover:bg-swim-blue-50'
+                      ? 'bg-sky-400/15 text-sky-300'
+                      : 'text-sky-100 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Icon size={20} />
@@ -87,13 +87,13 @@ const Navbar = () => {
             </div>
 
             {/* Language and Auth Buttons */}
-            <div className="flex items-center gap-0 xl:gap-3 border-s border-gray-300 ps-2 xl:ps-4">
+            <div className="flex items-center gap-0 xl:gap-3 border-s border-sky-300/20 ps-2 xl:ps-4">
               <LanguageSwitcher />
               {user ? (
                 <>
                   <Link 
                     to="/profile" 
-                    className="flex items-center gap-2 text-gray-700 px-3 py-2 rounded-lg hover:bg-swim-blue-50 hover:text-swim-blue-600 transition-colors duration-200"
+                    className="flex items-center gap-2 text-sky-100 px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition-colors duration-200"
                   >
                     <User size={18} />
                     <span className="text-sm font-medium max-w-[6rem] xl:max-w-[10rem] truncate">{profile?.name || t('User')}</span>
@@ -105,7 +105,7 @@ const Navbar = () => {
                       setIsSigningOut(false);
                     }}
                     disabled={isSigningOut}
-                    className="flex items-center gap-1 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1 px-3 py-2 text-red-300 hover:bg-red-400/10 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSigningOut ? (
                       <Loader2 size={18} className="animate-spin" />
@@ -118,7 +118,7 @@ const Navbar = () => {
               ) : (
                 <button
                   onClick={signInWithGoogle}
-                  className="flex items-center gap-2 px-4 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
+                  className="flex items-center gap-2 px-4 py-2 bg-sky-400 text-navy-950 rounded-full hover:bg-sky-300 transition"
                 >
                   <LogIn size={18} />
                   <span className="font-medium">{t('Login')}</span>
@@ -134,7 +134,7 @@ const Navbar = () => {
     onClick={toggleMobileMenu}
     aria-label={t('Menu')}
     aria-expanded={isMobileMenuOpen}
-    className="text-gray-700 hover:text-swim-blue-600 transition-colors duration-200"
+    className="text-sky-100 hover:text-white transition-colors duration-200"
   >
     {isMobileMenuOpen ? (
       <X className="w-6 h-6" />
@@ -156,8 +156,8 @@ const Navbar = () => {
                   onClick={handleLinkClick}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors duration-200 ${
                     isActive(path)
-                      ? 'bg-swim-blue-100 text-swim-blue-700 border-2 border-swim-blue-300'
-                      : 'text-gray-700 hover:text-swim-blue-600 hover:bg-swim-blue-50'
+                      ? 'bg-sky-400/15 text-sky-300'
+                      : 'text-sky-100 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Icon size={20} />
@@ -166,13 +166,13 @@ const Navbar = () => {
               ))}
 
               {/* Mobile Auth Buttons */}
-              <div className="border-t border-gray-300 pt-2 mt-2">
+              <div className="border-t border-sky-300/20 pt-2 mt-2">
                 {user ? (
                   <>
                     <Link 
                       to="/profile" 
                       onClick={handleLinkClick}
-                      className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:bg-swim-blue-50 hover:text-swim-blue-600 rounded-lg transition"
+                      className="flex items-center gap-2 px-3 py-2 text-sky-100 hover:bg-white/10 hover:text-white rounded-lg transition"
                     >
                       <User size={20} />
                       <span className="font-medium">{profile?.name || t('User')}</span>
@@ -185,7 +185,7 @@ const Navbar = () => {
                         handleLinkClick();
                       }}
                       disabled={isSigningOut}
-                      className="flex items-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition w-full disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-3 py-2 text-red-300 hover:bg-red-400/10 rounded-lg transition w-full disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSigningOut ? (
                         <Loader2 size={20} className="animate-spin" />
@@ -201,7 +201,7 @@ const Navbar = () => {
                       signInWithGoogle();
                       handleLinkClick();
                     }}
-                    className="flex items-center gap-2 px-3 py-2 bg-swim-blue-600 text-white rounded-lg hover:bg-swim-blue-700 transition"
+                    className="flex items-center gap-2 px-3 py-2 bg-sky-400 text-navy-950 rounded-full hover:bg-sky-300 transition"
                   >
                     <LogIn size={20} />
                     <span className="font-medium">{t('Login')}</span>

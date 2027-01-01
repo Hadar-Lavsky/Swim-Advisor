@@ -18,6 +18,11 @@ module.exports = {
           800: '#1e40af',
           900: '#1e3a8a',
         },
+        'navy': {
+          800: '#163a5f',
+          900: '#0f2a4a',
+          950: '#0a1f3a',
+        },
         'penguin': {
           dark: '#1e293b',
           orange: '#fb923c',
