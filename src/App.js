@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,7 +8,6 @@ import SwimDecisionTree from './components/SwimDecisionTree';
 import HomePage from './pages/HomePage';
 import ContentPage from './pages/ContentPage';
 import LearnPage from './pages/LearnPage';
-import AnalyzePage from './pages/AnalyzePage';
 import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import ContactPage from './pages/ContactPage';
@@ -70,7 +69,8 @@ function AppContent() {
           <Route path="/content" element={<ContentPage />} />
           <Route path="/learn" element={<LearnPage />} />
           <Route path="/exercise" element={<ExercisePage />} />
-          <Route path="/analyze" element={<AnalyzePage />} />
+          {/* AnalyzePage still returns mock scores; restore it once the real backend exists */}
+          <Route path="/analyze" element={<Navigate to="/coming-soon" replace />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/about" element={<AboutPage/>} />
           <Route path="/privacy" element={<PrivacyPage/>} />
